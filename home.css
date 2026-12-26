@@ -1,0 +1,256 @@
+/* Vitality — desktop landing page (self-hosted fonts, no external requests) */
+@font-face{
+  font-family:"Stack Sans Notch";
+  src:url("fonts/stack-sans-notch-latin-wght-normal.woff2") format("woff2");
+  font-weight:200 700;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Archivo";
+  src:url("fonts/archivo-latin-wght-normal.woff2") format("woff2");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  /* 1u = 1px of the 1920x1080 design, scaled to the viewport */
+  --u: min(calc(100vw / 1920), calc(100vh / 1080));
+  --ink:#1c1c1e;
+  --muted:#6d6d70;
+  --pink:#ff2261;
+  --orange:#ffa756;
+  --yellow:#ffea50;
+  --chip:#ffdcc9;
+  --display:"Stack Sans Notch","Archivo","Helvetica Neue",Arial,sans-serif;
+  --text:"Archivo","Helvetica Neue",Arial,sans-serif;
+}
+
+html,body{height:100%;background:#fff}
+body{font-family:var(--text);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* ───────── Layout (centered) ───────── */
+.page{position:relative;z-index:1;height:100vh;display:flex;align-items:center;justify-content:center}
+.stage{width:calc(1920 * var(--u));height:calc(1080 * var(--u));position:relative;flex:none}
+.stage > *{position:absolute;left:0;right:0;margin-inline:auto}
+
+.logo{top:calc(199 * var(--u));width:calc(58 * var(--u));height:calc(64 * var(--u));display:block;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.logo svg{width:100%;height:100%;display:block}
+.logo:hover{transform:rotate(-8deg) scale(1.06)}
+
+.headline{
+  top:calc(289 * var(--u));
+  text-align:center;
+  font-family:var(--display);
+  font-size:calc(100 * var(--u));
+  line-height:.96;
+  font-weight:700;
+  letter-spacing:-.045em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.headline .line{display:block;overflow:hidden;padding:.04em .1em .1em;margin:-.04em -.1em -.1em}
+.headline .w{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) * .09s + .2s)}
+.headline .w.grad{
+  animation:rise 1s cubic-bezier(.2,.8,.2,1) calc(var(--d) * .09s + .2s) both,shimmer 5s 1.6s ease-in-out infinite alternate;
+}
+@keyframes rise{from{transform:translateY(112%)}to{transform:none}}
+
+.sub{
+  top:calc(614 * var(--u));
+  width:calc(745 * var(--u));
+  text-align:center;
+  font-size:calc(30 * var(--u));
+  line-height:1.33;
+  letter-spacing:-.045em;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.features{top:calc(727 * var(--u));display:flex;justify-content:center;gap:calc(34 * var(--u));list-style:none}
+.feature{display:flex;align-items:center;gap:calc(16 * var(--u))}
+.feature .ico{
+  width:calc(64 * var(--u));height:calc(64 * var(--u));border-radius:calc(16 * var(--u));
+  background:var(--chip);display:grid;place-items:center;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s;
+}
+.feature .ico svg{width:calc(32 * var(--u));height:calc(32 * var(--u));overflow:visible}
+.feature:hover .ico{transform:translateY(-4px) rotate(-6deg);background:#ffcfb8}
+.feature b{display:block;font-size:calc(24 * var(--u));font-weight:600;color:#000;letter-spacing:-.05em;line-height:1.1}
+.feature span{display:block;font-size:calc(21 * var(--u));color:var(--muted);letter-spacing:-.03em;line-height:1.3;margin-top:calc(1 * var(--u))}
+
+.cta{top:calc(823 * var(--u));display:flex;justify-content:center;gap:calc(31 * var(--u))}
+.btn{
+  height:calc(62 * var(--u));border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font:400 calc(28 * var(--u))/1 var(--text);letter-spacing:-.05em;text-decoration:none;cursor:pointer;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s,color .3s,border-color .3s;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{width:calc(216 * var(--u));color:#fff;background:#000;border:calc(2 * var(--u)) solid #000}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 calc(14 * var(--u)) calc(30 * var(--u)) rgba(255,34,97,.3)}
+.btn-ghost{width:calc(262 * var(--u));color:var(--muted);background:transparent;border:calc(2 * var(--u)) solid #8a8a8a}
+.btn-ghost:hover{transform:translateY(-3px);color:#000;border-color:#000;background:rgba(0,0,0,.03)}
+
+.footer{top:calc(986 * var(--u));display:flex;justify-content:center;gap:calc(32 * var(--u))}
+.footer a{font-size:calc(24 * var(--u));color:var(--muted);text-decoration:none;letter-spacing:-.04em;position:relative;transition:color .25s}
+.footer a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.footer a:hover{color:#000}
+.footer a:hover::after{transform:scaleX(1)}
+
+.logo,.sub,.features,.cta,.footer{animation:fade .9s cubic-bezier(.2,.8,.2,1) both}
+.sub{animation-delay:.35s}.features{animation-delay:.45s}.cta{animation-delay:.55s}.footer{animation-delay:.65s}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* ───────── Polish ───────── */
+/* "Together." picks up the flame colours */
+.grad{
+  background:linear-gradient(90deg,#ff2261 0%,#ff5a4d 30%,#ffa756 65%,#ffd84f 100%);
+  background-size:140% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  padding-right:.04em;
+}
+@keyframes shimmer{to{background-position:100% 0}}
+
+/* primary CTA: flame ring + sliding arrow */
+.btn-primary{position:relative;gap:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,gap .3s}
+.btn-primary:hover{gap:calc(8 * var(--u))}
+.btn-primary .arr{width:0;opacity:0;transition:width .3s cubic-bezier(.2,.8,.2,1),opacity .3s;flex:none}
+.btn-primary:hover .arr{width:calc(24 * var(--u));opacity:1}
+
+/* ───────── Motion polish ───────── */
+/* copy stays legible when a flame passes behind it */
+.sub,.footer a{text-shadow:0 0 14px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)}
+/* magnetic buttons ease back smoothly */
+.btn{transition:transform .3s cubic-bezier(.2,.8,.2,1),translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s,color .3s,border-color .3s}
+.btn-primary{transition:transform .3s cubic-bezier(.2,.8,.2,1),translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,gap .3s}
+/* feature chips: icon fills with flame colour on hover */
+.feature .ico{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.feature:hover .ico{background:linear-gradient(135deg,#ffd2bd,#ffe3c2);box-shadow:0 10px 24px rgba(255,90,80,.22)}
+@media (prefers-reduced-motion:reduce){.glow{display:none}}
+
+/* flame ring on the primary button: layered gradient border (hover / keyboard focus) */
+.btn-primary:hover,.btn-primary:focus-visible{
+  border-color:transparent;
+  background:linear-gradient(#000,#000) padding-box,linear-gradient(110deg,#ff2261,#ffa756 60%,#ffea50) border-box;
+}
+
+/* ═════════════ MOBILE ═════════════
+   Same page as desktop — same copy, order, type and motion — rebuilt as a centred column.
+   In portrait the colour ring is cut in two: one ring turns at the top edge, one at the bottom,
+   so the flames only ever frame the top and bottom while the content stays clear in the middle. */
+@media (max-aspect-ratio:1/1),(max-width:820px),(max-height:500px) and (max-width:940px){
+  html,body{height:auto;min-height:100%}
+  body{overflow-x:hidden;overflow-y:auto}
+  .glow{display:none}
+
+  .page{min-height:100vh;min-height:100svh;height:auto;display:flex;align-items:center;justify-content:center}
+  .stage{
+    width:100%;max-width:560px;height:auto;margin:0 auto;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:max(28px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));
+  }
+  .stage > *{position:static;left:auto;right:auto;top:auto;margin:0}
+
+  .logo{width:clamp(46px,13.5vw,62px);height:auto;aspect-ratio:58/64}
+  .headline{
+    margin-top:clamp(20px,3.4svh,34px);
+    font-size:clamp(36px,min(11.6vw,5.6svh),78px);line-height:.96;letter-spacing:-.05em;
+  }
+  .sub{
+    width:100%;max-width:min(31ch,100%);margin-top:clamp(14px,2.4svh,24px);
+    font-size:clamp(16px,4.4vw,22px);line-height:1.4;letter-spacing:-.04em;
+  }
+  .features{
+    margin-top:clamp(20px,3.4svh,34px);justify-content:center;gap:clamp(8px,3vw,22px);
+  }
+  .feature{flex-direction:column;gap:9px;text-align:center}
+  .feature .ico{width:clamp(48px,14vw,62px);height:clamp(48px,14vw,62px);border-radius:clamp(14px,4vw,18px)}
+  .feature .ico svg{width:50%;height:50%}
+  .feature b{font-size:clamp(14px,3.9vw,18px)}
+  .feature span{font-size:clamp(12px,3.3vw,15px);margin-top:1px}
+
+  .cta{width:100%;max-width:380px;flex-direction:row;gap:10px;margin-top:clamp(20px,3.4svh,34px)}
+  .btn{height:clamp(52px,6.8svh,60px);width:auto;font-size:clamp(16px,4.6vw,20px);letter-spacing:-.04em;border-width:2px}
+  .btn-primary{flex:1.1;gap:0}
+  .btn-ghost{flex:1}
+
+  .footer{margin-top:clamp(22px,3.8svh,38px);gap:26px;flex-wrap:wrap;justify-content:center}
+  .footer a{font-size:clamp(14px,3.9vw,17px);padding:6px 2px}
+}
+
+/* portrait: two half-rings, one on each edge. Geometry (--s, --d, --depth) comes from script.js */
+@media (max-aspect-ratio:1/1){
+  /* keep the copy clear of the flames; a soft veil covers any overlap */
+  .stage{padding-top:max(var(--depth,150px) * .78,env(safe-area-inset-top));padding-bottom:max(var(--depth,150px) * .78,env(safe-area-inset-bottom))}
+  .halo{background:radial-gradient(ellipse 120% 40% at 50% 50%,#fff 42%,rgba(255,255,255,.7) 68%,rgba(255,255,255,0) 100%)}
+}
+
+/* touch: pressed states instead of hover */
+@media (hover:none){
+  .btn-primary:hover{transform:none;box-shadow:none;border-color:#000;background:#000}
+  .btn-primary:active{border-color:transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(110deg,#ff2261,#ffa756 60%,#ffea50) border-box;box-shadow:0 10px 26px rgba(255,34,97,.3)}
+  .btn-primary:hover .arr{width:0;opacity:0}
+  .btn-ghost:hover{transform:none;color:var(--muted);border-color:#8a8a8a;background:transparent}
+  .btn:active{transform:scale(.97)}
+  .feature:hover .ico{transform:none;background:var(--chip);box-shadow:none}
+  .feature:active .ico{transform:translateY(-3px) rotate(-6deg);background:#ffcfb8}
+}
+
+/* landscape phones: compact sizes (flames stay at the sides, as on desktop) */
+@media (min-aspect-ratio:1/1) and (max-height:500px) and (max-width:940px){
+  .stage{padding-top:18px;padding-bottom:18px}
+  .logo{width:36px}
+  .headline{font-size:clamp(28px,9vh,44px);margin-top:10px}
+  .sub{font-size:15px;margin-top:8px;max-width:none}
+  .features{margin-top:14px}
+  .feature{flex-direction:row;gap:10px}.feature .ico{width:42px;height:42px;border-radius:12px}
+  .feature b{font-size:14px}.feature span{font-size:12px}
+  .cta{margin-top:14px;max-width:420px}.btn{height:44px;font-size:16px}
+  .footer{margin-top:10px}.footer a{font-size:13px;padding:3px 2px}
+}
+
+
+
+/* ───────── New copy ───────── */
+.logo{top:calc(120 * var(--u))}
+.name{top:calc(194 * var(--u));text-align:center;line-height:1.3}
+.name strong{display:block;font:700 calc(28 * var(--u))/1.25 var(--display);letter-spacing:-.03em}
+.name span{display:block;font-size:calc(20 * var(--u));color:var(--muted)}
+.headline{top:calc(282 * var(--u))}
+.sub{top:calc(598 * var(--u))}
+.features{top:calc(718 * var(--u))}
+.cta{top:calc(825 * var(--u))}
+.btn-ghost{width:auto;padding:0 calc(34 * var(--u))}
+.footer{top:calc(940 * var(--u));flex-wrap:wrap;gap:calc(16 * var(--u)) calc(32 * var(--u))}
+.footer small{width:100%;text-align:center}
+.footer a,.footer small{font-size:calc(22 * var(--u));line-height:1.3;color:var(--muted);letter-spacing:-.01em}
+.footer a[aria-current]{color:var(--ink);font-weight:600}
+.name,.sub,.features{text-shadow:0 0 14px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)}
+.name{animation:fade .9s .15s cubic-bezier(.2,.8,.2,1) both}
+@media (max-aspect-ratio:1/1),(max-width:820px),(max-height:500px) and (max-width:940px){
+  .name{margin-top:10px}
+  .name strong{font-size:19px}.name span{font-size:13px}
+  .btn{font-size:16px;white-space:nowrap}
+  .btn-primary{flex:1}
+  .btn-ghost{flex:1.4;padding:0 8px}
+  .footer{gap:6px 20px}.footer a,.footer small{font-size:14px}
+}
+@media (max-aspect-ratio:1/1){.stage{padding-top:24px;padding-bottom:24px}}
+html:not(.ready) *{animation-play-state:paused!important}
+
+/* ───────── Layout under the pill navigation ───────── */
+.headline{top:calc(298 * var(--u))}
+.sub{top:calc(620 * var(--u))}
+.features{top:calc(730 * var(--u))}
+.cta{top:calc(838 * var(--u))}
+.footer{top:calc(996 * var(--u))}
+.btn-ghost{color:var(--ink);border-color:#aaa}
+@media (max-aspect-ratio:1/1),(max-width:820px),(max-height:500px) and (max-width:940px){
+  .stage{padding-top:88px}
+  .headline{margin-top:0}
+}
